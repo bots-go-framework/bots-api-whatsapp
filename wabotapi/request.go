@@ -3,7 +3,8 @@ package wabotapi
 import (
 	"bytes"
 	"context"
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"fmt"
 	"io"
 	"net/http"
@@ -44,7 +45,7 @@ const (
 // The raw payload is returned rather than a decoded type so the envelope is
 // handled once, generically, and each call site decodes its own result — the
 // one genuinely good pattern in bots-api-telegram's APIResponse.
-func (c *Client) Send(ctx context.Context, s Sendable) (json.RawMessage, error) {
+func (c *Client) Send(ctx context.Context, s Sendable) (jsontext.Value, error) {
 	if err := s.Validate(); err != nil {
 		return nil, fmt.Errorf("invalid %T: %w", s, err)
 	}
@@ -60,7 +61,7 @@ func (c *Client) MakeRequest(
 	ctx context.Context,
 	httpMethod, endpoint string,
 	reqBody any,
-) (json.RawMessage, error) {
+) (jsontext.Value, error) {
 	url := fmt.Sprintf("%s/%s/%s", c.baseURL(), c.graphVersion(), endpoint)
 
 	var payload []byte
@@ -103,7 +104,7 @@ func (c *Client) doRequest(
 	ctx context.Context,
 	httpMethod, url, endpoint string,
 	payload []byte,
-) (json.RawMessage, error) {
+) (jsontext.Value, error) {
 	var body io.Reader
 	if payload != nil {
 		body = bytes.NewReader(payload)

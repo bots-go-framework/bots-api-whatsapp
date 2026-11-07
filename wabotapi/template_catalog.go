@@ -2,7 +2,7 @@ package wabotapi
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"fmt"
 )
 
@@ -119,10 +119,10 @@ type MessageTemplate struct {
 	QualityScore *TemplateQualityScore `json:"quality_score,omitempty"`
 
 	// CreatedTimestamp is the Unix epoch time at which the template was created.
-	CreatedTimestamp int64 `json:"created_timestamp,omitempty"`
+	CreatedTimestamp int64 `json:"created_timestamp,omitzero"`
 
 	// LastUpdatedTime is the Unix epoch time of the template's last modification.
-	LastUpdatedTime int64 `json:"last_updated_time,omitempty"`
+	LastUpdatedTime int64 `json:"last_updated_time,omitzero"`
 }
 
 // ListTemplatesResponse is the paginated response from the template listing endpoint.

@@ -31,7 +31,7 @@ type TextBody struct {
 	// A plain bool is correct here: the API default is false, so "unset" and
 	// "explicitly false" mean the same thing. Fields whose unset and false
 	// behaviours differ must use *bool.
-	PreviewURL bool `json:"preview_url,omitempty"`
+	PreviewURL bool `json:"preview_url,omitzero"`
 }
 
 // NewSendText builds a text message config for a recipient.
