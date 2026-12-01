@@ -2,7 +2,8 @@ package wabotapi
 
 import (
 	"context"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	"encoding/json/v2"
 	"fmt"
 )
 
@@ -150,7 +151,7 @@ func (c *Client) SendMessage(ctx context.Context, cfg Sendable) (*SendMessageRes
 		return nil, err
 	}
 	var resp SendMessageResponse
-	if err = json.Unmarshal(raw, &resp); err != nil {
+	if err = json.Unmarshal(raw, &resp, jsonv1.DefaultOptionsV1()); err != nil {
 		return nil, fmt.Errorf("failed to decode SendMessageResponse: %w", err)
 	}
 	return &resp, nil

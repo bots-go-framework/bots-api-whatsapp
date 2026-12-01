@@ -2,7 +2,8 @@ package wabotapi
 
 import (
 	"context"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"unicode/utf8"
 )
@@ -93,7 +94,7 @@ func (c *Client) GetConversationalAutomation(ctx context.Context) (*GetConversat
 		return nil, err
 	}
 	var resp GetConversationalAutomationResponse
-	if err = json.Unmarshal(raw, &resp); err != nil {
+	if err = json.Unmarshal(raw, &resp, jsonv1.DefaultOptionsV1()); err != nil {
 		return nil, fmt.Errorf("failed to decode GetConversationalAutomationResponse: %w", err)
 	}
 	return &resp, nil

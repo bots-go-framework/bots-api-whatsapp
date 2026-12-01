@@ -2,7 +2,8 @@ package wabotapi
 
 import (
 	"context"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	"encoding/json/v2"
 	"fmt"
 )
 
@@ -183,7 +184,7 @@ func (c *Client) ListTemplates(ctx context.Context, wabaID string, limit int, af
 		return nil, err
 	}
 	var resp ListTemplatesResponse
-	if err = json.Unmarshal(raw, &resp); err != nil {
+	if err = json.Unmarshal(raw, &resp, jsonv1.DefaultOptionsV1()); err != nil {
 		return nil, fmt.Errorf("failed to decode ListTemplatesResponse: %w", err)
 	}
 	return &resp, nil
