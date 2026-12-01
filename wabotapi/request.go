@@ -3,7 +3,8 @@ package wabotapi
 import (
 	"bytes"
 	"context"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"io"
 	"net/http"
@@ -44,7 +45,7 @@ const (
 // The raw payload is returned rather than a decoded type so the envelope is
 // handled once, generically, and each call site decodes its own result — the
 // one genuinely good pattern in bots-api-telegram's APIResponse.
-func (c *Client) Send(ctx context.Context, s Sendable) (json.RawMessage, error) {
+func (c *Client) Send(ctx context.Context, s Sendable) (jsonv1.RawMessage, error) {
 	if err := s.Validate(); err != nil {
 		return nil, fmt.Errorf("invalid %T: %w", s, err)
 	}
@@ -60,13 +61,13 @@ func (c *Client) MakeRequest(
 	ctx context.Context,
 	httpMethod, endpoint string,
 	reqBody any,
-) (json.RawMessage, error) {
+) (jsonv1.RawMessage, error) {
 	url := fmt.Sprintf("%s/%s/%s", c.baseURL(), c.graphVersion(), endpoint)
 
 	var payload []byte
 	if reqBody != nil {
 		var err error
-		if payload, err = json.Marshal(reqBody); err != nil {
+		if payload, err = json.Marshal(reqBody, jsonv1.DefaultOptionsV1()); err != nil {
 			return nil, fmt.Errorf("failed to marshal request body: %w", err)
 		}
 	}
@@ -103,7 +104,7 @@ func (c *Client) doRequest(
 	ctx context.Context,
 	httpMethod, url, endpoint string,
 	payload []byte,
-) (json.RawMessage, error) {
+) (jsonv1.RawMessage, error) {
 	var body io.Reader
 	if payload != nil {
 		body = bytes.NewReader(payload)
@@ -160,7 +161,7 @@ func decodeAPIError(body []byte, resp *http.Response) *APIError {
 		Error *APIError `json:"error"`
 	}
 	// A body that isn't JSON at all is not an API error; let the status check handle it.
-	if err := json.Unmarshal(body, &envelope); err != nil || envelope.Error == nil {
+	if err := json.Unmarshal(body, &envelope, jsonv1.DefaultOptionsV1()); err != nil || envelope.Error == nil {
 		return nil
 	}
 	envelope.Error.HTTPStatusCode = resp.StatusCode
