@@ -6,7 +6,7 @@ toolchain go1.27.5
 
 require (
 	github.com/stretchr/testify v1.12.1
-	github.com/strongo/logus v0.4.9
+	github.com/strongo/logus v0.4.10
 )
 
 require go.yaml.in/yaml/v3 v3.0.5 // indirect
