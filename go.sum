@@ -1,6 +1,6 @@
 github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
 github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
-github.com/strongo/logus v0.4.10 h1:OldDBPaluH2P+X+8k7CUxrF1RRt0MvR8DBrKELdEdcc=
-github.com/strongo/logus v0.4.10/go.mod h1:m34juQCRv76Rq9gHbdmkzTg5aBGdy1MjX6vvYSrF654=
+github.com/strongo/logus v0.4.11 h1:YNa7w7gEuk+MFu3315iQxapaw2iRsSlANnRNoHyPPls=
+github.com/strongo/logus v0.4.11/go.mod h1:m34juQCRv76Rq9gHbdmkzTg5aBGdy1MjX6vvYSrF654=
 go.yaml.in/yaml/v3 v3.0.5 h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=
 go.yaml.in/yaml/v3 v3.0.5/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
